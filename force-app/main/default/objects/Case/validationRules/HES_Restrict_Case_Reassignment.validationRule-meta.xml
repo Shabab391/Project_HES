@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>HES_Restrict_Case_Reassignment</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(ISNEW()),
+    ISCHANGED(OwnerId),
+    NOT($Permission.HES_Assign_Cases),
+    NOT($Permission.HES_Data_Load_Bypass)
+)</errorConditionFormula>
+    <errorMessage>You do not have permission to reassign this case. Contact your dispatcher</errorMessage>
+</ValidationRule>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>HES_Data_Load_Bypass</name>
+    </customPermissions>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>HES_Data_Loader</label>
+</PermissionSet>

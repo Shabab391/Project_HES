@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Benelux_Technical_Case</fullName>
+    <filterScope>Queue</filterScope>
+    <label>Benelux Technical</label>
+    <queue>Benelux_Technical</queue>
+    <sharedTo>
+        <allInternalUsers></allInternalUsers>
+    </sharedTo>
+</ListView>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingOwnerRules>
+        <fullName>HES_Capacity_to_Dispatchers</fullName>
+        <accessLevel>Read</accessLevel>
+        <label>HES Capacity to Dispatchers</label>
+        <sharedTo>
+            <group>HES_Dispatchers</group>
+        </sharedTo>
+        <sharedFrom>
+            <allInternalUsers></allInternalUsers>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>HES_Capacity_to_Service_Managers</fullName>
+        <accessLevel>Read</accessLevel>
+        <label>HES Capacity to Service Managers</label>
+        <sharedTo>
+            <group>HES_Service_Managers</group>
+        </sharedTo>
+        <sharedFrom>
+            <allInternalUsers></allInternalUsers>
+        </sharedFrom>
+    </sharingOwnerRules>
+</SharingRules>
