@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AutoResponseRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <autoResponseRule>
+        <fullName>HES Web Enquiry Response</fullName>
+        <active>true</active>
+        <ruleEntry>
+            <criteriaItems>
+                <field>Lead.Email</field>
+                <operation>notEqual</operation>
+            </criteriaItems>
+            <senderEmail>shabab.bin.hasan@g.bracu.ac.bd</senderEmail>
+            <senderName>Helios Equipment Services</senderName>
+            <template>unfiled$public/HES_Web_Enquiry_Acknowledgement</template>
+        </ruleEntry>
+    </autoResponseRule>
+</AutoResponseRules>
