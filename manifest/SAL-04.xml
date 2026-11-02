@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <members>Opportunity.Deal_Health__c</members>
+        <name>CustomField</name>
+    </types>
+    <types>
+        <members>Opportunity.HES_Pipeline_Health</members>
+        <name>ListView</name>
+    </types>
+    <types>
+        <members>Opportunity-Opportunity Layout</members>
+        <name>Layout</name>
+    </types>
+    <types>
+        <members>HES_Sales_Representative</members>
+        <members>HES_Sales_Manager</members>
+        <members>HES_Finance_Approver</members>
+        <members>HES_Service_Manager</members>
+        <name>PermissionSet</name>
+    </types>
+    <version>66.0</version>
+</Package>

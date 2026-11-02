@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Deal_Health__c</fullName>
+    <description>Healthy below 90 days old; At Risk at 90 days or older.</description>
+    <externalId>false</externalId>
+    <formula>IF(
+    TODAY() - DATEVALUE(CreatedDate) &gt;= 90,
+    &quot;At Risk&quot;,
+    &quot;Healthy&quot;
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Deal Health</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>
