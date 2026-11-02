@@ -43,6 +43,10 @@
                 <behavior>Edit</behavior>
                 <field>Indicative_Budget__c</field>
             </layoutItems>
+            <layoutItems>
+                <behavior>Readonly</behavior>
+                <field>Deal_Health__c</field>
+            </layoutItems>
         </layoutColumns>
         <layoutColumns>
             <layoutItems>
