@@ -3,6 +3,22 @@
     <apiVersion>68.0</apiVersion>
     <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <assignments>
+        <name>Add_Equipment_Coverage_to_Collection</name>
+        <label>Add Equipment Coverage to Collection</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>colEquipmentCoverage</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>varEquipmentCoverage</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop_Created_Equipment</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
         <name>Add_Equipment_to_Collection</name>
         <label>Add Equipment to Collection</label>
         <locationX>0</locationX>
@@ -16,6 +32,80 @@
         </assignmentItems>
         <connector>
             <targetReference>Loop_Opportunity_Products</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Label_Prepare_Equipment_Coverage</name>
+        <label>Label: Prepare Equipment Coverage</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>varEquipmentCoverage.Equipment__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Loop_Created_Equipment.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varEquipmentCoverage.Coverage_Plan__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>varCoveragePlan.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Add_Equipment_Coverage_to_Collection</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Prepare_Coverage_Plan</name>
+        <label>Prepare Coverage Plan</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>varCoveragePlan.Customer__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.AccountId</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varCoveragePlan.Name</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>frmCoveragePlanName</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varCoveragePlan.Start_Date__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.CloseDate</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varCoveragePlan.End_Date__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>frmCoverageEndDate</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varCoveragePlan.Service_Level__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Standard</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varCoveragePlan.Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Draft</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Create_Draft_Coverage_Plan</targetReference>
         </connector>
     </assignments>
     <assignments>
@@ -49,6 +139,26 @@
         </connector>
     </assignments>
     <customErrors>
+        <name>Coverage_Plan_Creation_Error</name>
+        <label>Coverage Plan Creation Error</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <customErrorMessages>
+            <errorMessage>The draft coverage plan could not be created. Contact your Salesforce administrator.</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <name>Equipment_Coverage_Creation_Error</name>
+        <label>Equipment Coverage Creation Error</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <customErrorMessages>
+            <errorMessage>Equipment could not be linked to the coverage plan. Contact your Salesforce administrator.</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
         <name>Equipment_Creation_Error</name>
         <label>Equipment Creation Error</label>
         <locationX>0</locationX>
@@ -70,8 +180,32 @@
     </customErrors>
     <description>Creates installed Equipment when an Opportunity transitions to Closed Won.</description>
     <environments>Default</environments>
+    <formulas>
+        <name>frmCoverageEndDate</name>
+        <dataType>Date</dataType>
+        <expression>ADDMONTHS({!$Record.CloseDate}, 12) - 1</expression>
+    </formulas>
+    <formulas>
+        <name>frmCoveragePlanName</name>
+        <dataType>String</dataType>
+        <expression>LEFT({!$Record.Name}, 69) &amp; &quot; - Coverage&quot;</expression>
+    </formulas>
     <interviewLabel>HES Opportunity After Save {!$Flow.CurrentDateTime}</interviewLabel>
     <label>HES Opportunity After Save</label>
+    <loops>
+        <name>Loop_Created_Equipment</name>
+        <label>Loop Created Equipment</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <collectionReference>colEquipment</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Label_Prepare_Equipment_Coverage</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Create_Equipment_Coverage_Records</targetReference>
+        </noMoreValuesConnector>
+    </loops>
     <loops>
         <name>Loop_Opportunity_Products</name>
         <label>Loop Opportunity Products</label>
@@ -106,10 +240,36 @@
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <recordCreates>
+        <name>Create_Draft_Coverage_Plan</name>
+        <label>Create Draft Coverage Plan</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Loop_Created_Equipment</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Coverage_Plan_Creation_Error</targetReference>
+        </faultConnector>
+        <inputReference>varCoveragePlan</inputReference>
+    </recordCreates>
+    <recordCreates>
+        <name>Create_Equipment_Coverage_Records</name>
+        <label>Create Equipment Coverage Records</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <faultConnector>
+            <targetReference>Equipment_Coverage_Creation_Error</targetReference>
+        </faultConnector>
+        <inputReference>colEquipmentCoverage</inputReference>
+    </recordCreates>
+    <recordCreates>
         <name>Create_Equipment_Records</name>
         <label>Create Equipment Records</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
+        <connector>
+            <targetReference>Prepare_Coverage_Plan</targetReference>
+        </connector>
         <faultConnector>
             <targetReference>Equipment_Creation_Error</targetReference>
         </faultConnector>
@@ -168,11 +328,35 @@
         <objectType>Equipment__c</objectType>
     </variables>
     <variables>
+        <name>colEquipmentCoverage</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Equipment_Coverage__c</objectType>
+    </variables>
+    <variables>
+        <name>varCoveragePlan</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Coverage_Plan__c</objectType>
+    </variables>
+    <variables>
         <name>varEquipment</name>
         <dataType>SObject</dataType>
         <isCollection>false</isCollection>
         <isInput>true</isInput>
         <isOutput>true</isOutput>
         <objectType>Equipment__c</objectType>
+    </variables>
+    <variables>
+        <name>varEquipmentCoverage</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Equipment_Coverage__c</objectType>
     </variables>
 </Flow>
