@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <members>Opportunity.Discount_Percent__c</members>
+        <members>Opportunity.Last_Approved_Discount__c</members>
+        <name>CustomField</name>
+    </types>
+    <types>
+        <members>Opportunity.HES_Discount_Approval</members>
+        <name>ApprovalProcess</name>
+    </types>
+    <types>
+        <members>Opportunity.HES_Save_Approved_Discount</members>
+        <members>Opportunity.HES_Restore_Approved_Discount</members>
+        <name>WorkflowFieldUpdate</name>
+    </types>
+    <types>
+        <members>Opportunity-Opportunity Layout</members>
+        <name>Layout</name>
+    </types>
+    <types>
+        <members>HES_Sales_Representative</members>
+        <members>HES_Sales_Manager</members>
+        <members>HES_Finance_Approver</members>
+        <members>HES_Service_Manager</members>
+        <name>PermissionSet</name>
+    </types>
+    <version>66.0</version>
+</Package>
