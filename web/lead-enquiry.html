@@ -27,11 +27,27 @@
       line-height: 1.6;
     }
 
-    header {
-      max-width: 1120px;
-      margin: auto;
-      padding: 28px;
-    }
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  max-width: 1120px;
+  margin: auto;
+  padding: 28px;
+}
+
+.nav-link {
+  color: var(--teal);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nav-link:hover {
+  text-decoration: underline;
+}
 
     .brand {
       color: var(--navy);
@@ -208,7 +224,7 @@
       font-size: 12px;
       text-align: center;
     }
-
+ 
     footer {
       padding: 0 24px 28px;
       color: var(--muted);
@@ -246,6 +262,7 @@
       HELIOS
       <span>Equipment Services</span>
     </div>
+    <a class="nav-link" href="./support.html">Request Support &rarr;</a>
   </header>
 
   <main>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>INT-04 acknowledgement for new Web-to-Case requests.</description>
+    <encodingKey>UTF-8</encodingKey>
+    <name>HES Case Acknowledgement - Web</name>
+    <style>none</style>
+    <subject>Your online support request: Case #{!Case.CaseNumber}</subject>
+    <type>text</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

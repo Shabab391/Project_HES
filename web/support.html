@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Request Support | Helios Equipment Services</title>
+
+  <style>
+    :root {
+      --navy: #123047;
+      --teal: #087f83;
+      --background: #f2f6f7;
+      --text: #253b49;
+      --muted: #5f707c;
+      --border: #ccd8df;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: "Segoe UI", Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      max-width: 1120px;
+      margin: auto;
+      padding: 28px;
+    }
+
+    .brand {
+      color: var(--navy);
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 3px;
+    }
+
+    .brand span {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+    }
+
+    .nav-link {
+      color: var(--teal);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .nav-link:hover {
+      text-decoration: underline;
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      max-width: 1064px;
+      margin: 20px auto 60px;
+      background: #fff;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 20px 65px rgb(18 48 71 / 9%);
+    }
+
+    .intro {
+      padding: 56px 40px;
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .eyebrow {
+      margin: 0 0 20px;
+      color: #8be0d5;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0 0 20px;
+      font-size: clamp(32px, 4vw, 46px);
+      line-height: 1.15;
+      letter-spacing: -1.5px;
+    }
+
+    .intro p:not(.eyebrow) {
+      color: #d4e1e9;
+    }
+
+    .services {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 32px;
+    }
+
+    .services span {
+      padding: 7px 12px;
+      border: 1px solid #547083;
+      border-radius: 30px;
+      font-size: 13px;
+    }
+
+    .form-panel {
+      padding: 40px;
+      min-width: 0;
+    }
+
+    h2 {
+      margin: 0 0 6px;
+      color: var(--navy);
+      font-size: 26px;
+    }
+
+    .form-note {
+      margin: 0 0 26px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .field {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .required {
+      color: #b42318;
+    }
+
+    input:not([type="hidden"]),
+    textarea,select {
+      display: block;
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: #fff;
+      color: var(--text);
+      font: inherit;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #71818d;
+    }
+
+    input:focus-visible,
+    textarea:focus-visible,
+    .nav-link:focus-visible {
+      outline: 3px solid #b4e4df;
+      outline-offset: 2px;
+    }
+
+    textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px 20px;
+      border: 0;
+      border-radius: 9px;
+      background: var(--teal);
+      color: #fff;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    button:hover {
+      background: #06666a;
+    }
+
+    button:focus-visible {
+      outline: 3px solid var(--navy);
+      outline-offset: 3px;
+    }
+
+    .submission-note {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    footer {
+      padding: 0 24px 28px;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    @media (max-width: 760px) {
+      main {
+        grid-template-columns: 1fr;
+        margin: 8px 20px 36px;
+      }
+
+      .intro,
+      .form-panel {
+        padding: 30px 24px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      main {
+        margin-inline: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="brand">
+      HELIOS
+      <span>Equipment Services</span>
+    </div>
+
+    <a class="nav-link" href="./lead-enquiry.html">&larr; Back to Sales Enquiry</a>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">Talk to our support team</p>
+      <h1 id="page-title">How can we help?</h1>
+
+      <p>
+        Tell us what’s happening with your equipment or service.
+        Include the model, serial number, or any error messages if you have them.
+      </p>
+
+      <div class="services" aria-label="Support topics">
+        <span>Equipment faults</span>
+        <span>Maintenance</span>
+        <span>Service enquiries</span>
+      </div>
+    </section>
+
+    <section class="form-panel" aria-labelledby="form-title">
+      <h2 id="form-title">Send a support request</h2>
+      <p class="form-note">
+        Fields marked <span class="required">*</span> are required.
+      </p>
+
+      <form
+        action="https://webto.salesforce.com/servlet/servlet.WebToCase?encoding=UTF-8&amp;orgId=00DgK00000cH52D"
+        method="POST"
+      >
+        <input type="hidden" name="orgid" value="00DgK00000cH52D">
+        <input type="hidden" name="retURL" value="https://example.com/">
+
+        <div class="field">
+          <label for="name">
+            Contact Name <span class="required">*</span>
+          </label>
+          <input
+            id="name"
+            name="name"
+            type="text"
+            maxlength="80"
+            autocomplete="name"
+            placeholder="Your full name"
+            required
+          >
+        </div>
+
+        <div class="field">
+          <label for="email">
+            Email address <span class="required">*</span>
+          </label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            maxlength="80"
+            autocomplete="email"
+            placeholder="you@company.com"
+            required
+          >
+        </div>
+
+        <div class="field">
+          <label for="subject">
+            Subject <span class="required">*</span>
+          </label>
+          <input
+            id="subject"
+            name="subject"
+            type="text"
+            maxlength="80"
+            placeholder="e.g. Compressor not starting"
+            required
+          >
+        </div>
+        <div class="field-grid">
+  <div class="field">
+    <label for="priority">Priority</label>
+    <select id="priority" name="priority">
+      <option value="">Select priority</option>
+      <option value="High">High</option>
+      <option value="Medium">Medium</option>
+      <option value="Low">Low</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label for="00NgK00004x1jEK">Product</label>
+    <select id="00NgK00004x1jEK" name="00NgK00004x1jEK">
+      <option value="">Select product</option>
+      <option value="GC1040">GC1040</option>
+      <option value="GC1060">GC1060</option>
+      <option value="GC3020">GC3020</option>
+      <option value="GC3040">GC3040</option>
+      <option value="GC3060">GC3060</option>
+      <option value="GC5020">GC5020</option>
+      <option value="GC5040">GC5040</option>
+      <option value="GC5060">GC5060</option>
+      <option value="GC1020">GC1020</option>
+    </select>
+  </div>
+</div>
+        <div class="field">
+          <label for="description">
+            Description <span class="required">*</span>
+          </label>
+          <textarea
+            id="description"
+            name="description"
+            rows="5"
+            placeholder="Describe the issue and when it started."
+            required
+          ></textarea>
+        </div>
+
+        <button type="submit" name="submit" value="Submit">
+          Send support request &rarr;
+        </button>
+
+        <p class="submission-note">
+          We’ll use your email address to respond to your request.
+        </p>
+      </form>
+    </section>
+  </main>
+
+  <footer>Helios Equipment Services</footer>
+</body>
+</html>
