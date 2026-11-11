@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AutoResponseRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <autoResponseRule>
+        <fullName>HES Case Acknowledgements</fullName>
+        <active>true</active>
+        <ruleEntry>
+            <criteriaItems>
+                <field>Case.Origin</field>
+                <operation>equals</operation>
+                <value>Email</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Case.Is_Junk__c</field>
+                <operation>equals</operation>
+                <value>False</value>
+            </criteriaItems>
+            <notifyCcRecipients>false</notifyCcRecipients>
+            <replyToEmail>hessupport30@gmail.com</replyToEmail>
+            <senderEmail>shabab.bin.hasan@g.bracu.ac.bd</senderEmail>
+            <senderName>Helios Equipment Services Support</senderName>
+            <template>unfiled$public/HES_Case_Acknowledgement_Email</template>
+        </ruleEntry>
+        <ruleEntry>
+            <criteriaItems>
+                <field>Case.Origin</field>
+                <operation>equals</operation>
+                <value>Web</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Case.Is_Junk__c</field>
+                <operation>equals</operation>
+                <value>False</value>
+            </criteriaItems>
+            <notifyCcRecipients>false</notifyCcRecipients>
+            <replyToEmail>hessupport30@gmail.com</replyToEmail>
+            <senderEmail>shabab.bin.hasan@g.bracu.ac.bd</senderEmail>
+            <senderName>Helios Equipment Services Support</senderName>
+            <template>unfiled$public/HES_Case_Acknowledgement_Web</template>
+        </ruleEntry>
+    </autoResponseRule>
+</AutoResponseRules>
