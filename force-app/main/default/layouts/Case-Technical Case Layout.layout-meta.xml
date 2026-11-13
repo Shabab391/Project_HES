@@ -60,6 +60,10 @@
                 <behavior>Edit</behavior>
                 <field>Is_Junk__c</field>
             </layoutItems>
+            <layoutItems>
+                <behavior>Readonly</behavior>
+                <field>Coverage_Status__c</field>
+            </layoutItems>
         </layoutColumns>
         <layoutColumns>
             <layoutItems>
