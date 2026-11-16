@@ -30,10 +30,16 @@
         <name>HES Service Calendar</name>
         <thursdayEndTime>17:00:00.000Z</thursdayEndTime>
         <thursdayStartTime>09:00:00.000Z</thursdayStartTime>
-        <timeZoneId>Europe/Amsterdam</timeZoneId>
+        <timeZoneId>America/Los_Angeles</timeZoneId>
         <tuesdayEndTime>17:00:00.000Z</tuesdayEndTime>
         <tuesdayStartTime>09:00:00.000Z</tuesdayStartTime>
         <wednesdayEndTime>17:00:00.000Z</wednesdayEndTime>
         <wednesdayStartTime>09:00:00.000Z</wednesdayStartTime>
     </businessHours>
+    <holidays>
+        <activityDate>2026-12-24</activityDate>
+        <businessHours>HES Service Calendar</businessHours>
+        <isRecurring>false</isRecurring>
+        <name>HES Appendix A Test Holiday</name>
+    </holidays>
 </BusinessHoursSettings>

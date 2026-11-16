@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Allows the nightly scheduling Flow to roll stale open-Case work forward through the scheduling service.</description>
+    <isLicensed>false</isLicensed>
+    <label>HES Run Scheduling Maintenance</label>
+</CustomPermission>

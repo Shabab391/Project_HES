@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>HES_Scheduling_Error</fullName>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>HES Scheduling Error</shortDescription>
+        <value>The scheduling update could not be completed. No changes were saved. Contact your Salesforce administrator before retrying.</value>
+    </labels>
+</CustomLabels>

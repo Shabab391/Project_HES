@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <classAccesses>
+        <apexClass>CaseSchedulingService</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>HES_Run_Scheduling_Maintenance</name>
+    </customPermissions>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>HES Scheduling Automation</label>
+</PermissionSet>

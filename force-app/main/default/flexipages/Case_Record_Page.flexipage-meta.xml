@@ -160,7 +160,7 @@
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>readonly</value>
+                    <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.AccountId</fieldItem>
                 <identifier>RecordAccountIdField</identifier>
@@ -264,6 +264,26 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Coverage_Status__c</fieldItem>
                 <identifier>RecordCoverage_Status_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Planned_Start_Date__c</fieldItem>
+                <identifier>RecordPlanned_Start_Date__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Planned_Finish_Date__c</fieldItem>
+                <identifier>RecordPlanned_Finish_Date__cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-695386a1-735e-4376-8bb3-7e0bdf7ab197</name>
